@@ -40,5 +40,5 @@ const userSchema = new mongoose.Schema({
 // userSchema.pre("save", async function (next) {
 //
 // })
-
-export const User= mongoose.models.User || mongoose.model("User",userSchema)
+const User= mongoose.models.User || mongoose.model("User",userSchema)
+export default User;
