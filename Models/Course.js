@@ -3,15 +3,11 @@ import mongoose from "mongoose"
 const CourseSchema= new mongoose.Schema({
     title:{
         type:String,
+        enum:["Software Engineering","Information Technology","Computer Science"],
         required:[true,"Please enter the course title"]
     },
     description:{
         type:String,
-    },
-    category:{
-        type:String,
-        enum:["Web Development","Mobile Development","Data Science","AI/ML","Cyber Security"],
-        required:[true,"Please enter the course category"]
     },
     thumbnail:{
         type:String,
@@ -24,15 +20,12 @@ const CourseSchema= new mongoose.Schema({
         type:Number,
         required:[true,"Please enter the course price"]
     },
-    duration:{
-        type:Number,
-        required:[true,"Please enter the course duration"]
-    },
     studentsEnrolled:[{
         type:mongoose.Schema.Types.ObjectId,
         ref:"User",
-    }]
+    }],
+    courseUnits:[{type:mongoose.Schema.Types.ObjectId,ref:"Course_Unit"}]
 
 })
-
-export const Course= mongoose.models.Course || mongoose.model("Course",CourseSchema);
+const Course= mongoose.models.Course || mongoose.model("Course",CourseSchema);
+export default Course;

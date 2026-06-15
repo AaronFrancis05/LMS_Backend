@@ -1,4 +1,4 @@
-import {User} from "../Models/User.js";
+import User from "../Models/User.js";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
@@ -57,13 +57,19 @@ export const registerUser= async (req,res)=>{
 export const verifyEmail=(req,res,next)=>{
 
 }
-export const loginUser=(req,res,next)=>{
+export const loginUser=async (req,res,next)=>{
     try {
         const {email,password} = req.body;
-        const user = User.findOne(email,password);
+        const user = await User.findOne({email})
         if(!user){
-            return res.status(401).send({error:"Invalid credentials"});
+
+            return res.status(404).send({error:"No user Found"});
         }
+        const validPassword= await bcrypt.compare(password,user.password);
+        if (!validPassword){
+            return res.status(401).send({error:"Invalid password"});
+        }
+
         const Token=jwt.sign({userId:user._id},JWT_SECRET,{expiresIn:JWT_EXPIRES_IN})
         return res.status(200).json({user,token:Token});
 
